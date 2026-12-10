@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: node-app-staging
+
+resources:
+  - ../../base
+
+labels:
+  - pairs:
+      env: staging
+
+replicas:
+  - name: node-app
+    count: 2
+
+images:
+  - name: node-app
+    # Must match what CI pushes: index.docker.io/<DOCKER_USER>/<APP_IMAGE>
+    newName: node-app
+    # CI tags images with the first 24 chars of the commit SHA
+    newTag: dev
